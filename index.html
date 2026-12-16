@@ -627,8 +627,11 @@ $("#cf").addEventListener("submit",async e=>{e.preventDefault();const f=e.target
 const set=(k,m)=>{$("#e-"+k).textContent=m;if(m)ok=false};
 set("svc",v("svc")?"":"Please choose what you need.");set("name",v("name")?"":"Please enter your name.");set("email",/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email"))?"":"Please enter a valid email.");set("msg",v("msg").length>9?"":"Please write a short message.");
 const out=$("#f-ok");if(!ok){out.textContent="Please check the fields above.";return}
-const body=`Hi Catherine,\n\nI'm looking for: ${v("svc")}\n\n${v("msg")}\n\n${v("name")}\n${v("email")}`;
-try{await navigator.clipboard.writeText(body);out.textContent=`Your message is copied. Paste it in an email to ${mail} and I'll reply within 12 hours.`}catch(_){out.textContent=`Please email your message to ${mail} and I'll reply within 12 hours.`}});
+const btn=f.querySelector('button[type=submit]'),lbl=btn.innerHTML;btn.disabled=true;btn.textContent="Sending…";
+try{const r=await fetch("https://formspree.io/f/xaejbdaz",{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},body:JSON.stringify({name:v("name"),email:v("email"),service:v("svc"),message:v("msg"),_subject:"New portfolio inquiry: "+v("svc"),_replyto:v("email")})});
+if(!r.ok)throw new Error(r.status);f.reset();out.textContent="Thanks! Your message was sent. I'll reply within 12 hours."}
+catch(_){out.textContent=`Sorry, your message couldn't be sent. Please email me at ${mail}.`}
+finally{btn.disabled=false;btn.innerHTML=lbl}});
 $("#copy-mail").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(mail);$("#copy-status").textContent="Email address copied."}catch(_){$("#copy-status").textContent="Email: "+mail}});
 
 /* nav */
