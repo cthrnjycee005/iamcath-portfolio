@@ -473,7 +473,7 @@ header.nav.sc .wrap{padding-block:12px}
 
 <style>
 .inv{border:1px solid rgba(168,135,110,.55);border-radius:12px;background:radial-gradient(120% 120% at 100% 0%,#4A2622,#261311 78%);overflow:hidden}
-.ig{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.ig{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
 .cl{padding:clamp(28px,4.5vw,48px)}
 .cr2{padding:clamp(24px,4vw,44px);background:rgba(246,243,240,.035);border-left:1px solid #4A2C28;display:flex;flex-direction:column;justify-content:center}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -518,11 +518,16 @@ header.nav.sc .wrap{padding-block:12px}
 .det b,.det a{font-weight:600;font-size:14.5px;color:#F6F3F0;text-decoration:none}
 .det a:hover{text-decoration:underline}
 .det a{display:inline-flex;align-items:center;min-height:44px;margin:-12px 0}
-.det .em{overflow-wrap:normal}
+.det .em{overflow-wrap:normal;white-space:nowrap;display:block;font-size:14.5px;letter-spacing:-.01em;overflow:hidden}
+.det .soc{flex-wrap:nowrap;gap:5px}
+.det .r{gap:12px}.det .ic,.det .cp{width:36px;height:36px}
+
+
+.det .soc{font-size:12px}.det .soc a{padding:.5em .85em;font-size:1em;white-space:nowrap}
 .det .cp{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid #4A2C28;background:transparent;color:#A8876E;transition:border-color .3s}
 .det .cp:hover{border-color:#A8876E}
 @media(max-width:960px){.ig{grid-template-columns:1fr}.cr2{border-left:0;border-top:1px solid #4A2C28}}
-@media(max-width:560px){.fg{grid-template-columns:1fr}.det .em{overflow-wrap:anywhere}.send .btn{width:100%}}
+@media(max-width:560px){.fg{grid-template-columns:1fr}.det .ic{display:none}.send .btn{width:100%}}
 </style>
 <section id="contact" class="bgdark dk" aria-labelledby="h-contact"><div class="wrap">
 <div class="inv rv"><div class="ig">
@@ -546,7 +551,7 @@ header.nav.sc .wrap{padding-block:12px}
 <div class="cr2">
 <div class="me"><span class="av"><img src="images/portrait.webp" alt="" width="1264" height="1264" loading="lazy"></span><div><b>Catherine Joyce</b><small><i></i>Available for new clients</small></div></div>
 <div class="det" aria-label="Contact details">
-<div class="r"><span class="ic"><svg width="18" height="18"><use href="#i-mail"/></svg></span><div><small>Email</small><b class="em">connectwith.cthrnjycee<wbr>@gmail.com</b></div><button class="cp" id="copy-mail" aria-label="Copy email address"><svg width="16" height="16"><use href="#i-copy"/></svg></button></div>
+<div class="r"><span class="ic"><svg width="18" height="18"><use href="#i-mail"/></svg></span><div><small>Email</small><b class="em">connectwith.cthrnjycee@gmail.com</b></div><button class="cp" id="copy-mail" aria-label="Copy email address"><svg width="16" height="16"><use href="#i-copy"/></svg></button></div>
 <div class="r"><span class="ic"><svg width="18" height="18"><use href="#i-brief"/></svg></span><div><small>Find me on</small><div class="soc"><a href="https://www.linkedin.com/in/cthrnjycee5" target="_blank" rel="noopener"><svg width="14" height="14"><use href="#i-li"/></svg>LinkedIn</a><a href="https://www.upwork.com/freelancers/~01d0e4ae107482220d" target="_blank" rel="noopener">Upwork</a><a href="https://www.onlinejobs.ph/jobseekers/info/4569293" target="_blank" rel="noopener">OnlineJobs.ph</a></div></div></div>
 <div class="r"><span class="ic"><svg width="18" height="18"><use href="#i-dl"/></svg></span><div><small>Resume</small><a href="Catherine-Joyce-Calimlim-Resume.pdf" target="_blank" rel="noopener">Download PDF (1 page)</a></div></div>
 <div class="r"><span class="ic"><svg width="18" height="18"><use href="#i-pin"/></svg></span><div><small>Pampanga, Philippines (GMT+8)</small><b>Remote · Part-time or full-time · Flexible hours</b></div></div>
@@ -820,6 +825,12 @@ if(run&&!rm)requestAnimationFrame(draw)};
 build();draw();new ResizeObserver(()=>{build();if(!run)draw()}).observe(sec);
 new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!run){run=true;draw()}else if(!v)run=false}).observe(sec)})
 })();
+
+/* keep the email and profile links on one line: shrink them to fit the card */
+(()=>{const em=document.querySelector(".det .em"),soc=document.querySelector(".det .soc");if(!em||!soc)return;
+const fit=(el,base,min)=>{let f=base;el.style.fontSize=f+"px";for(let k=0;k<4&&el.scrollWidth>el.clientWidth+1&&f>min;k++){f=Math.max(min,f*el.clientWidth/el.scrollWidth*.97);el.style.fontSize=f+"px"}};
+const run=()=>{fit(em,14.5,10.5);soc.style.flexWrap="nowrap";fit(soc,12,10);if(soc.scrollWidth>soc.clientWidth+1)soc.style.flexWrap="wrap"};
+run();addEventListener("resize",run);document.fonts&&document.fonts.ready.then(run)})();
 </script>
 </body>
 </html>
