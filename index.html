@@ -195,6 +195,15 @@ header.nav.sc .wrap{padding-block:12px}
 .sv h3{font-size:clamp(28px,3vw,36px)}
 .sv p{color:var(--muted);font-size:15px;margin-bottom:4px}
 .sv .pills{margin-top:auto}
+.inc{list-style:none;padding:0;margin:0 0 6px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+.inc li{display:flex;gap:8px;align-items:flex-start;font-size:14px;font-weight:500;line-height:1.4;color:var(--fg)}
+.inc svg{flex:none;margin-top:1px;color:var(--accent)}
+.sv .dkc .inc li{color:#F6F3F0}.sv .dkc .inc svg{color:#D9A77C}
+.sv .best{margin:auto 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
+.sv .best b{font-weight:700;color:var(--fg);margin-right:4px}
+.sv .dkc .best{border-color:#4A2C28;color:#C9BDB5}.sv .dkc .best b{color:#D9A77C}
+.sv .demo{margin-bottom:4px}
+@media(max-width:560px){.inc{grid-template-columns:1fr}.sv .demo{display:none}}
 .sv .dkc{background:radial-gradient(120% 120% at 90% 0%,#4A2622,#261311 78%);border-color:#4A2C28}
 .sv .dkc .pills li{background:rgba(246,243,240,.06);border-color:#4A2C28;color:#F6F3F0}
 .demo{margin-top:auto;border-radius:12px;padding:16px;min-height:132px;display:flex;flex-direction:column;justify-content:center;gap:8px}
@@ -255,19 +264,21 @@ header.nav.sc .wrap{padding-block:12px}
 <div class="sv rv">
 <article class="cd"><div class="hd"><span class="it"><svg width="22" height="22"><use href="#i-head"/></svg></span><span class="tg">Hands-on support</span></div>
 <h3>Virtual Assistant</h3><p>I handle your messages, content and records every day, so nothing gets missed.</p>
+<ul class="inc"><li><svg width="16" height="16"><use href="#i-ck"/></svg>Inbox and page replies</li><li><svg width="16" height="16"><use href="#i-ck"/></svg>Group chat management</li><li><svg width="16" height="16"><use href="#i-ck"/></svg>Daily Canva posts</li><li><svg width="16" height="16"><use href="#i-ck"/></svg>Lead and data encoding</li></ul>
 <div class="demo va" aria-hidden="true">
 <div class="msg in">Hi! How do I sign up?</div>
 <div class="typing"><i></i><i></i><i></i></div>
 <div class="msg out">Happy to help! Here are the steps…</div>
 <div class="done"><span>✓ Replied</span><span>✓ Lead encoded</span><span>✓ Post published</span></div>
-</div></article>
+</div><p class="best"><b>Best for</b> owners buried in messages and admin.</p></article>
 <div class="plus" aria-hidden="true"><span>+<small>or both</small></span></div>
 <article class="cd dk dkc"><div class="hd"><span class="it" style="background:#4A2C28;color:#A8876E"><svg width="22" height="22"><use href="#i-bolt"/></svg></span><span class="tg">Save time</span></div>
-<h3>Automation</h3><p>I build workflows, and full systems with a booking website, that do the repetitive parts for you and connect the apps you already use.</p>
+<h3>Automation</h3><p>I build workflows and booking systems that run the repetitive parts for you, using the apps you already have.</p>
+<ul class="inc"><li><svg width="16" height="16"><use href="#i-ck"/></svg>AI chatbots and leads</li><li><svg width="16" height="16"><use href="#i-ck"/></svg>Booking + payments</li><li><svg width="16" height="16"><use href="#i-ck"/></svg>Sheets dashboards</li><li><svg width="16" height="16"><use href="#i-ck"/></svg>Email and approval flows</li></ul>
 <div class="demo au" aria-hidden="true">
-<div class="flow"><span class="nd"><span class="lg">New inquiry</span><span class="sm">Inquiry</span></span><i></i><span class="nd ai">AI<span class="lg"> agent</span></span><i></i><span class="nd"><span class="lg">Google </span>Sheets</span><i></i><span class="nd">Gmail</span></div>
+<div class="flow"><span class="nd">Booking</span><i></i><span class="nd"><span class="lg">GCash receipt</span><span class="sm">Receipt</span></span><i></i><span class="nd ai">Approve</span><i></i><span class="nd">Sheets</span></div>
 <div class="run"><b></b>Runs on its own, 24/7</div>
-</div></article>
+</div><p class="best"><b>Best for</b> businesses doing the same task over and over.</p></article>
 </div>
 <p class="both rv">Not sure which one you need? <a href="#contact">Tell me about your tasks</a> and I'll suggest the simplest fix.</p>
 </div></section>
