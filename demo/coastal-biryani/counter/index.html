@@ -281,7 +281,7 @@ tr.rowbtn:hover td{background:#F5F8F9}
 <meta name="theme-color" content="#1C1D21">
 </head>
 <body>
-<div style="background:#1E1B18;color:#E7DFD2;font:13px/1.4 system-ui,sans-serif;text-align:center;padding:7px 12px"><b style="color:#F2C879">Portfolio demo</b> · Sample data saved only in this browser · Manager PIN: <b>1234</b> · <a href="../" target="_blank" style="color:#F2C879">Open the customer website</a> · <button id="demoReset" style="background:none;border:1px solid #6b5a43;color:#E7DFD2;border-radius:6px;padding:2px 8px;cursor:pointer">Reset demo</button></div>
+<div style="background:#1E1B18;color:#E7DFD2;font:13px/1.4 system-ui,sans-serif;text-align:center;padding:7px 12px"><b style="color:#F2C879">Portfolio demo</b> · Sample data saved only in this browser · Manager PIN: <b>1234</b> · <a href="../" target="_blank" style="color:#F2C879">Customer website</a> · <a href="../sheet/" target="_blank" style="color:#F2C879">Google Sheets backup</a> · <button id="demoReset" style="background:none;border:1px solid #6b5a43;color:#E7DFD2;border-radius:6px;padding:2px 8px;cursor:pointer">Reset demo</button></div>
 
 <div class="pin" id="pin">
   <form id="pinForm" novalidate>
@@ -771,23 +771,23 @@ setInterval(()=>{if(auth.currentUser)autoCancel()},60e3);
 async function set(id,fields,msg){try{await updateDoc(refOf(id),fields);if(msg)await say(id,"system",msg);return true}catch(e){console.error(e);toast("Couldn't save. Check your internet.");return false}}
 /* pending bookings for the Sheet calendar: sent only when the list changes */
 let syncT=null,syncedOnce=false;
-function syncBookings(){if(!SHEET_URL)return;clearTimeout(syncT);syncT=setTimeout(()=>{
+function syncBookings(){clearTimeout(syncT);syncT=setTimeout(()=>{
   const today=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Manila"});
   const list=RES.filter(r=>["verify","confirmed"].includes(r.status)&&!r.void&&r.date>=today).map(r=>({code:r.code,date:r.date,time:r.time,name:r.name,pax:r.pax,status:r.status}))
     .sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
   const key="v3|"+JSON.stringify(list)+"|"+today;let last="";try{last=localStorage.getItem("cbSheetBk")||""}catch(e){}
   if(key===last&&syncedOnce)return;syncedOnce=true;
-  fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({token:SHEET_TOKEN,kind:"bookings",list})})
-    .then(()=>{try{localStorage.setItem("cbSheetBk",key)}catch(e){}}).catch(()=>{})},4000)}
+  setDoc(doc(fs,"sheetmeta","bookings"),{list,at:Date.now()}).then(()=>{try{localStorage.setItem("cbSheetBk",key)}catch(e){}}).catch(()=>{})},1500)}
 /* Google Sheets backup: every finished sale goes to the owner's Sheet (see apps-script/Code.gs) */
-function toSheet(kind,r,extra={}){if(!SHEET_URL)return;
+function toSheet(kind,r,extra={}){
   const items=(r.items||[]).map(i=>[i.n,i.q,i.p]),pay=r.pay||{};
   const d={token:SHEET_TOKEN,kind,code:r.code,at:Date.now(),created:r.created||0,name:r.name||"",mobile:r.mobile||"",type:r.type||"",address:r.address||"",table:r.table||"",when:r.when||"",note:r.note||"",items,
     pay:{method:pay.method||"GCash/Maya",ref:pay.ref||"",cash:pay.cash||0,change:pay.change||0,proof:/^data:image\/(jpeg|png|webp);base64,/.test(pay.proof||"")?pay.proof:""}};
   if(kind==="order"){d.col=r.type==="dinein"?"dinein":"online";d.sub=r.sub||0;d.fee=r.fee||0;d.total=r.total||0}
   else{d.col="reservation";d.res={date:r.date||"",time:r.time||"",pax:r.pax||0};d.fee=r.fee||200;
     if(kind==="noshow"){d.sub=0;d.total=d.fee;d.items=[]}else{d.sub=extra.bill||0;d.total=(extra.bill||0)-d.fee}}
-  fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)}).catch(()=>{})}
+  delete d.token;if(extra.at)d.at=extra.at;setDoc(doc(fs,"sheet",d.code),d).catch(()=>{})}
+globalThis.__toSheet=toSheet;
 async function act(a,rec,btn){
   const now=Date.now(),id=sel,log=[...(rec.log||[])];
   if(a==="ivoid"){const it=(rec.items||[])[+btn.dataset.ix];if(!it)return;ivIx=+btn.dataset.ix;$("#ivForm").hidden=false;$("#ivName").textContent=it.q+" × "+it.n;$("#ivQty").value=it.q;$("#ivQty").max=it.q;$("#ivWhy").focus();return}
@@ -822,7 +822,17 @@ async function act(a,rec,btn){
 /* portfolio demo: start with sample orders, and let visitors reset */
 async function demoSeed(){const d=globalThis.__seed();const batch=writeBatch(fs);
   for(const[k,list]of[["orders",d.orders],["reservations",d.res]])for(const r of list){const{msgs,...rest}=r;const ref=doc(fs,k,globalThis.__ID(r));batch.set(ref,{...rest,pay:{...rest.pay,proof:""}});(msgs||[]).filter(m=>m.from!=="system"||msgs.indexOf(m)>0).forEach((m,i)=>batch.set(doc(collection(ref,"msgs")),{...m,t:(m.t||Date.now())+i}))}
-  await batch.commit()}
+  await batch.commit();
+  d.orders.filter(o=>o.status==="done").forEach(o=>globalThis.__toSheet("order",o,{at:o.created||Date.now()}));
+  const day=864e5,now=Date.now(),past=[
+   ["ORD-1987","Ana Reyes","delivery",[["Chicken Biryani - Sharing",1,506.25],["Yogurt Sauce (Extra)",1,148.5]],60,1],
+   ["DIN-1990","Table 4","dinein",[["Beef Biryani - Solo",2,325],["Pancit Canton Guisado (Good for Sharing)",1,415]],0,1],
+   ["ORD-1994","Mark Dizon","pickup",[["Shrimp Biryani - Solo",1,310],["Lechon Kawali (Good for Sharing)",1,425.25]],0,2],
+   ["DIN-1999","Table 2","dinein",[["Chicken & Beef Sharing (Mix)",1,634]],0,2]];
+  past.forEach(([code,name,type,items,fee,ago],i)=>{if(new Date(now-ago*day).getMonth()!==new Date(now).getMonth())return;
+    const sub=items.reduce((a,x)=>a+x[1]*x[2],0),it=items.map(([n,q,p])=>({n,q,p}));
+    globalThis.__toSheet("order",{code,name,type,table:type==="dinein"?name.replace("Table ",""):"",mobile:type==="dinein"?"":"0917 000 00"+(10+i),address:type==="delivery"?"Apalit, Pampanga":"",when:"ASAP",items:it,sub,fee,total:sub+fee,
+      pay:type==="dinein"?{method:"Cash",cash:Math.ceil((sub+fee)/100)*100,change:Math.ceil((sub+fee)/100)*100-(sub+fee)}:{method:"GCash/Maya"}},{at:now-ago*day-(3+i)*36e5})})}
 if(FRESH)demoSeed().catch(console.error);
 document.getElementById("demoReset").onclick=async()=>{if(!confirm("Clear everything in this demo and start again with sample orders?"))return;resetDemo();await demoSeed();location.reload()};
 </script>

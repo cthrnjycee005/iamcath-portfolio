@@ -293,6 +293,7 @@ header.nav.sc .wrap{padding-block:12px}
 .feat .why svg{flex:none;color:var(--accent);margin-top:1px}
 .feat .tl2{font-size:12.5px;color:var(--muted)}
 .feat .acts{margin-top:4px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.sys .acts{margin-top:22px}.cacts{display:flex;flex-wrap:wrap;gap:12px}
 .badge2{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;text-transform:uppercase;color:var(--accent)}
 .badge2 span{padding:4px 10px;border-radius:999px;background:#2B1715;color:#F6F3F0;text-transform:none;font-size:12px}
 .fortag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--muted)}
@@ -374,8 +375,8 @@ header.nav.sc .wrap{padding-block:12px}
 <li><b>4</b>The customer tracks the order live and chats</li>
 </ul>
 <p class="tl2">HTML · CSS · JavaScript · Firebase · Google Sheets · Google Apps Script · Google Drive · GitHub Pages · Built with AI (Claude)</p>
-<div class="acts"><a class="btn" href="demo/coastal-biryani/" target="_blank" rel="noopener">Try the Website <svg width="16" height="16"><use href="#i-ex"/></svg></a><a class="btn g" href="demo/coastal-biryani/counter/" target="_blank" rel="noopener">Try the Counter POS <svg width="16" height="16"><use href="#i-ex"/></svg></a><button class="btn g" data-sys2>View Details <svg width="16" height="16"><use href="#i-ar"/></svg></button></div>
-<p class="note2" style="margin-top:14px">Open both in the same browser: an order you place on the website shows up at the counter. The demo uses sample data that stays in your browser.</p>
+<div class="acts"><a class="btn" href="demo/coastal-biryani/" target="_blank" rel="noopener">Try the Website <svg width="16" height="16"><use href="#i-ex"/></svg></a><a class="btn g" href="demo/coastal-biryani/counter/" target="_blank" rel="noopener">Try the Counter POS <svg width="16" height="16"><use href="#i-ex"/></svg></a><a class="btn g" href="demo/coastal-biryani/sheet/" target="_blank" rel="noopener">See the Google Sheet <svg width="16" height="16"><use href="#i-ex"/></svg></a><button class="btn g" data-sys2>View Details <svg width="16" height="16"><use href="#i-ar"/></svg></button></div>
+<p class="note2" style="margin-top:14px">Open them in the same browser: an order you place on the website shows up at the counter, and once it's done, the sale is added to the Google Sheet. The demo uses sample data that stays in your browser.</p>
 </div>
 <div class="vid"><video controls playsinline preload="none" poster="images/coastal-poster.webp" width="1280" height="792" style="aspect-ratio:1280/792" aria-label="Coastal Biryani demo video with voice-over"><source src="images/coastal-demo.mp4" type="video/mp4"></video><span class="vl">Demo · 2:33 · with voice-over</span></div>
 </article>
@@ -648,7 +649,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 .cft{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid #D5C8BE;padding-top:22px}
 .cft p{font-size:14px}
 .case .btn{--btn:#2B1715;--btnfg:#F6F3F0;background:#2B1715;color:#F6F3F0;border-color:#2B1715}
-@media(max-width:760px){.cbd{grid-template-columns:1fr}.cft .btn{width:100%}}
+@media(max-width:760px){.cbd{grid-template-columns:1fr}.cft .btn,.cacts{width:100%}}
 .fm .btn{width:100%}
 @media(max-width:560px){.kr{grid-template-columns:1fr}}
 .fm{max-width:560px}
@@ -739,7 +740,7 @@ function openSys(p=SYS){$("#case-body").innerHTML=`<button class="xb" data-close
 <div class="blk"><h4>${p.how||"How a booking runs"}</h4><ol class="tml">${p.steps.map((s,j)=>`<li><b>${j+1}</b><span>${esc(s)}</span></li>`).join("")}</ol></div>
 <figure class="shot"><h4>Showcase</h4><div class="sgal">${p.sg.map(n=>`<button data-sg="${n}" aria-label="Open showcase slide ${n} full size"><img src="images/${p.slug}-${n}.webp" alt="${esc(p.name)} showcase slide ${n}" width="1080" height="1350" loading="lazy"></button>`).join("")}</div></figure>
 <p class="note2">${p.note}</p>
-<div class="cft"><p>Want a system like this for your business?</p>${p.acts}<button class="btn" id="disc">Discuss a similar project <svg width="16" height="16"><use href="#i-ar"/></svg></button></div></div>`;
+<div class="cft"><p>Want a system like this for your business?</p><div class="cacts">${p.acts}<button class="btn" id="disc">Discuss a similar project <svg width="16" height="16"><use href="#i-ar"/></svg></button></div></div></div>`;
 openOv($("#case"));$("#case-body").scrollTop=0;
 $$("#case-body [data-sg]").forEach(b=>b.addEventListener("click",()=>{const im=$("#vimg");im.classList.add("fit");im.src=`images/${p.slug}-${b.dataset.sg}.webp`;im.alt=p.name+" showcase slide "+b.dataset.sg;openOv($("#viewer"))}));
 $("#disc").addEventListener("click",()=>{closeOv($("#case"));$("#s4").checked=true;$("#f-msg").value||($("#f-msg").value=p.ask);$("#contact").scrollIntoView()})}
@@ -749,7 +750,7 @@ ch:"Restaurants that take orders through chats and calls have to match GCash pay
 res:["Customers order and pay first by GCash or Maya, with a payment screenshot","The counter sees every order live and checks payments before cooking","Table bookings with a \u20b1200 fee that comes off the bill on arrival","Walk-in orders, bill out and change worked out at the counter","Every sale saves to Google Sheets with its receipt and payment screenshot"],
 steps:["The customer flips through the menu, adds dishes and picks pickup or delivery.","They pay by GCash or Maya and upload a screenshot of the payment.","The order pops up at the counter. Staff check the screenshot and tap Payment received.","Staff move the order through Preparing, Cooking and Ready or On the way. The customer's order page updates live, and both sides can chat.","Reservations work the same way: the guest pays a \u20b1200 fee, staff confirm the table, then check the guest in and bill out with the fee deducted.","Every completed sale is saved to Google Sheets under Walk-in, Delivery / Pick-up or Reservation, with a receipt you can open from the name."],
 note:"Coastal Biryani is a real client. The demo runs on sample data in your browser, so nothing you do there reaches the restaurant.",
-acts:'<a class="btn g" href="demo/coastal-biryani/" target="_blank" rel="noopener">Try the Website <svg width="16" height="16"><use href="#i-ex"/></svg></a><a class="btn g" href="demo/coastal-biryani/counter/" target="_blank" rel="noopener">Try the Counter POS <svg width="16" height="16"><use href="#i-ex"/></svg></a>',
+acts:'<a class="btn g" href="demo/coastal-biryani/" target="_blank" rel="noopener">Try the Website <svg width="16" height="16"><use href="#i-ex"/></svg></a><a class="btn g" href="demo/coastal-biryani/counter/" target="_blank" rel="noopener">Try the Counter POS <svg width="16" height="16"><use href="#i-ex"/></svg></a><a class="btn g" href="demo/coastal-biryani/sheet/" target="_blank" rel="noopener">See the Google Sheet <svg width="16" height="16"><use href="#i-ex"/></svg></a>',
 ask:"I'm interested in an ordering system like Coastal Biryani."};
 $("[data-sys]").addEventListener("click",()=>openSys(SYS));$("[data-sys2]").addEventListener("click",()=>openSys(SYS2));
 document.addEventListener("keydown",e=>{if(e.key=="Escape"&&stack.length){const v=$("#viewer");closeOv(stack.includes(v)?v:stack[stack.length-1]);return}});
