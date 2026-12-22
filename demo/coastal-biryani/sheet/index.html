@@ -103,7 +103,9 @@ td.sel{outline:2px solid #1A73E8;outline-offset:-2px;background:#E8F0FE!importan
 </div>
 <div class="tabs2" id="tabs"></div>
 <script type="module">
-import {getFirestore,collection,doc,onSnapshot} from "../fb/firestore.js";
+import {getFirestore,collection,doc,onSnapshot,FRESH} from "../fb/firestore.js";
+/* first visit: let the demo counter load its sample orders and sales in the background */
+if(FRESH){const f=document.createElement("iframe");f.src="../counter/";f.hidden=true;f.setAttribute("aria-hidden","true");f.tabIndex=-1;document.body.appendChild(f);setTimeout(()=>f.remove(),15000)}
 const fs=getFirestore(),$=s=>document.querySelector(s);
 const TZ="Asia/Manila",COLS=["dinein","online","reservation"],HEAD=["🍽️  Walk-in","🛵  Delivery / Pick-up","📅  Reservation"];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
